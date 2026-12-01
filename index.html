@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наш ритм ❤️ — Настроение для двоих</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #ffeef2 0%, #f3e7ff 50%, #e6f0ff 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: #2d2638;
+    }
+    .app {
+      background: rgba(255, 255, 255, 0.94);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 30px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(214, 51, 132, 0.14);
+      border: 1px solid #fff;
+    }
+    h1 {
+      font-size: 1.45rem;
+      text-align: center;
+      color: #d63384;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7a6f8a;
+      margin-bottom: 20px;
+    }
+    .setup-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #6a5d7b;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid #eadcf8;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #2d2638;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: #ff6b9d;
+    }
+    .error-msg {
+      color: #e11d48;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 18px;
+      text-align: center;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ff5e94 0%, #a855f7 100%);
+      color: #fff;
+      border: none;
+      border-radius: 15px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 94, 148, 0.28);
+      margin-top: 4px;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #f8f5fc;
+    }
+    .tabs {
+      display: flex;
+      background: #f3eafc;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #7a6f8a;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #d63384;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(45, 38, 56, 0.05);
+      border: 1px solid #f5ebff;
+    }
+    .partner-card {
+      background: linear-gradient(135deg, #ff6b9d 0%, #9b51e0 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 12px 28px rgba(155, 81, 224, 0.25);
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .user-info {
+      flex: 1;
+      text-align: left;
+    }
+    .user-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .time-text {
+      font-size: 0.76rem;
+      opacity: 0.85;
+    }
+    .mood-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px 0;
+    }
+    .percent-display {
+      font-size: 2.6rem;
+      font-weight: 800;
+    }
+    .emoji-display {
+      font-size: 2.4rem;
+    }
+    .note-text {
+      text-align: center;
+      font-size: 0.92rem;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 14px 0;
+      accent-color: #ff5e94;
+      cursor: pointer;
+    }
+
+    .avatar-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .avatar-large {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 3px solid #ff6b9d;
+      background: #fdf2f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .avatar-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .upload-label {
+      font-size: 0.85rem;
+      color: #d63384;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fdf2f8;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .stat-box {
+      background: #faf5ff;
+      border: 1px solid #f3e8ff;
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #9333ea;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .btn-ghost {
+      width: 100%;
+      background: transparent;
+      color: #8c7fa0;
+      border: none;
+      font-size: 0.85rem;
+      padding: 10px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <h1>Наш ритм ❤️</h1>
+    <p class="subtitle">Чувствуй настроение любимого человека рядом</p>
+
+    <div id="setupScreen" class="setup-box">
+      <div>
+        <label for="roomInput">Секретный код вашей пары (латиницей)</label>
+        <input type="text" id="roomInput" value="love2026" placeholder="Например: love2026">
+      </div>
+      <div>
+        <label for="nameInput">Ваше имя</label>
+        <input type="text" id="nameInput" placeholder="Например: Аня">
+      </div>
+      <div>
+        <label for="roleSelect">Ваша роль</label>
+        <select id="roleSelect">
+          <option value="user1">Партнёр 1</option>
+          <option value="user2">Партнёр 2</option>
+        </select>
+      </div>
+      <div id="setupError" class="error-msg"></div>
+      <button id="joinBtn" class="btn-primary" type="button" onclick="joinRoom()">Войти в пространство 💕</button>
+    </div>
+
+    <div id="mainScreen" class="hidden">
+      <div class="top-bar">
+        <span id="connStatus" class="status-badge">Подключение...</span>
+        <span style="font-size: 0.78rem; color: #8c7fa0;" id="roomBadge"></span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabPulseBtn" type="button" onclick="switchTab('pulse')">💓 Пульс</button>
+        <button class="tab-btn" id="tabProfileBtn" type="button" onclick="switchTab('profile')">👤 Профиль и статистика</button>
+      </div>
+
+      <div id="pulseTab">
+        <div class="card partner-card">
+          <div class="user-row">
+            <div class="avatar" id="partnerAvatarBox">💖</div>
+            <div class="user-info">
+              <div class="user-name" id="partnerName">Партнёр</div>
+              <div class="time-text" id="partnerTime">Ожидание обновления...</div>
+            </div>
+          </div>
+          <div class="mood-center">
+            <span class="emoji-display" id="partnerEmoji">⏳</span>
+            <span class="percent-display" id="partnerPercent">— %</span>
+          </div>
+          <div class="note-text" id="partnerNote">Ждём статус от второй половинки</div>
+        </div>
+
+        <div class="card">
+          <div class="user-row">
+            <div class="avatar" id="myAvatarSmall" style="border-color: #ff6b9d; background: #fdf2f8;">✨</div>
+            <div class="user-info">
+              <div class="user-name" id="myNameDisplay">Моё настроение</div>
+              <div class="time-text" id="saveStatus">Готово к отправке</div>
+            </div>
+          </div>
+
+          <div class="mood-center">
+            <span class="emoji-display" id="myEmoji">😊</span>
+            <span class="percent-display" id="myPercent" style="color: #d63384;">75%</span>
+          </div>
+
+          <input type="range" id="moodSlider" min="0" max="100" value="75" oninput="updatePreview()" onchange="sendMood(true)">
+          <input type="text" id="myNoteInput" placeholder="Напиши тёплую заметку или причину...">
+          <button id="sendBtn" class="btn-primary" type="button" onclick="sendMood(true)">Поделиться настроением 💌</button>
+        </div>
+      </div>
+
+      <div id="profileTab" class="hidden">
+        <div class="card">
+          <div class="avatar-upload-box">
+            <div class="avatar-large" id="profileAvatarPreview" onclick="document.getElementById('avatarFileInput').click()">
+              📷
+            </div>
+            <label for="avatarFileInput" class="upload-label">Выбрать фото для аватарки</label>
+            <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+          </div>
+
+          <div>
+            <label for="profileNameInput">Отображаемое имя</label>
+            <input type="text" id="profileNameInput" placeholder="Ваше имя">
+          </div>
+          <div id="profileSavedMsg" class="error-msg" style="color: #059669; margin-top: 6px;"></div>
+          <button id="saveProfileBtn" class="btn-primary" type="button" onclick="saveProfile()">Сохранить профиль ✨</button>
+        </div>
+
+        <div class="card">
+          <label>📊 Моё среднее настроение</label>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="myAvgDay">—</div>
+              <div class="stat-label">За день</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="myAvgWeek">—</div>
+              <div class="stat-label">За неделю</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="myAvgAll">—</div>
+              <div class="stat-label">За всё время</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <label id="partnerStatsTitle">💕 Среднее настроение партнёра</label>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="partnerAvgDay" style="color: #db2777;">—</div>
+              <div class="stat-label">За день</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="partnerAvgWeek" style="color: #db2777;">—</div>
+              <div class="stat-label">За неделю</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="partnerAvgAll" style="color: #db2777;">—</div>
+              <div class="stat-label">За всё время</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="leaveBtn" class="btn-ghost" type="button" onclick="leaveRoom()">Выйти из комнаты</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var currentRoom = '';
+    var myRole = 'user1';
+    var partnerRole = 'user2';
+    var myAvatarBase64 = '';
+    var myHistory = [];
+    var partnerHistory = [];
+    var pollTimer = null;
+    var lastPartnerTs = 0;
+
+    function getMoodEmoji(val) {
+      val = Number(val);
+      if (val <= 15) return '😭';
+      if (val <= 30) return '😔';
+      if (val <= 45) return '😕';
+      if (val <= 60) return '😐';
+      if (val <= 75) return '🙂';
+      if (val <= 90) return '😊';
+      return '🥰';
+    }
+
+    function loadSavedData() {
+      try {
+        var savedAvatar = localStorage.getItem('love_app_avatar_' + currentRoom + '_' + myRole);
+        if (savedAvatar) {
+          myAvatarBase64 = savedAvatar;
+          renderAvatar('myAvatarSmall', myAvatarBase64, '✨');
+          renderAvatar('profileAvatarPreview', myAvatarBase64, '📷');
+        }
+        var h1 = localStorage.getItem('love_app_hist_me_' + currentRoom + '_' + myRole);
+        if (h1) myHistory = JSON.parse(h1);
+
+        var h2 = localStorage.getItem('love_app_hist_partner_' + currentRoom + '_' + partnerRole);
+        if (h2) partnerHistory = JSON.parse(h2);
+      } catch (e) {}
+      updateStatsUI();
+    }
+
+    function saveHistoryData() {
+      try {
+        localStorage.setItem('love_app_hist_me_' + currentRoom + '_' + myRole, JSON.stringify(myHistory));
+        localStorage.setItem('love_app_hist_partner_' + currentRoom + '_' + partnerRole, JSON.stringify(partnerHistory));
+      } catch (e) {}
+    }
+
+    function renderAvatar(elementId, base64Str, fallbackEmoji) {
+      var el = document.getElementById(elementId);
+      if (!el) return;
+      if (base64Str && base64Str.indexOf('data:image') === 0) {
+        el.innerHTML = '<img src="' + base64Str + '" alt="avatar">';
+      } else {
+        el.innerText = fallbackEmoji;
+      }
+    }
+
+    function handleAvatarUpload(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(event) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement('canvas');
+          var size = 96;
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          var minSide = Math.min(img.width, img.height);
+          var sx = (img.width - minSide) / 2;
+          var sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          myAvatarBase64 = canvas.toDataURL('image/jpeg', 0.65);
+          renderAvatar('profileAvatarPreview', myAvatarBase64, '📷');
+          renderAvatar('myAvatarSmall', myAvatarBase64, '✨');
+          try {
+            localStorage.setItem('love_app_avatar_' + currentRoom + '_' + myRole, myAvatarBase64);
+          } catch (err) {}
+          sendMood(false);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function calcAverage(records, periodMs) {
+      if (!records || records.length === 0) return '—';
+      var now = Date.now();
+      var filtered = periodMs ? records.filter(function(r) { return (now - r.ts) <= periodMs; }) : records;
+      if (filtered.length === 0) return '—';
+      var sum = 0;
+      for (var i = 0; i < filtered.length; i++) {
+        sum += filtered[i].val;
+      }
+      return Math.round(sum / filtered.length) + '%';
+    }
+
+    function updateStatsUI() {
+      var dayMs = 24 * 60 * 60 * 1000;
+      var weekMs = 7 * dayMs;
+
+      document.getElementById('myAvgDay').innerText = calcAverage(myHistory, dayMs);
+      document.getElementById('myAvgWeek').innerText = calcAverage(myHistory, weekMs);
+      document.getElementById('myAvgAll').innerText = calcAverage(myHistory, null);
+
+      document.getElementById('partnerAvgDay').innerText = calcAverage(partnerHistory, dayMs);
+      document.getElementById('partnerAvgWeek').innerText = calcAverage(partnerHistory, weekMs);
+      document.getElementById('partnerAvgAll').innerText = calcAverage(partnerHistory, null);
+    }
+
+    function updatePreview() {
+      var val = document.getElementById('moodSlider').value;
+      document.getElementById('myPercent').innerText = val + '%';
+      document.getElementById('myEmoji').innerText = getMoodEmoji(val);
+    }
+
+    // Используем надёжный облачный буфер ntfy.sh через обычный HTTPS (работает без блокировок и хранит историю сообщений)
+    function getTopicUrl() {
+      var safeRoom = currentRoom.replace(/[^a-z0-9_-]/g, '');
+      return 'https://ntfy.sh/nash_ritm_couple_v3_' + safeRoom;
+    }
+
+    function sendMood(recordPoint) {
+      var val = Number(document.getElementById('moodSlider').value);
+      var note = document.getElementById('myNoteInput').value.trim();
+      var name = document.getElementById('profileNameInput').value.trim() || 'Любимый(ая)';
+      var now = new Date();
+      var timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      var ts = Date.now();
+
+      if (recordPoint) {
+        myHistory.push({ val: val, ts: ts });
+        if (myHistory.length > 500) myHistory.shift();
+        saveHistoryData();
+        updateStatsUI();
+      }
+
+      var payload = {
+        role: myRole,
+        name: name,
+        avatar: myAvatarBase64,
+        percent: val,
+        note: note,
+        time: 'Обновлено в ' + timeStr,
+        ts: ts
+      };
+
+      var statusEl = document.getElementById('saveStatus');
+      statusEl.innerText = 'Отправка...';
+
+      fetch(getTopicUrl(), {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }).then(function(res) {
+        if (res.ok) {
+          statusEl.innerText = 'Отправлено ✓';
+          var badge = document.getElementById('connStatus');
+          badge.innerText = '● Онлайн';
+          badge.style.color = '#00b894';
+          setTimeout(function() { statusEl.innerText = 'В сети'; }, 2000);
+        } else {
+          statusEl.innerText = 'Ошибка отправки';
+        }
+      }).catch(function() {
+        statusEl.innerText = 'Нет связи с сервером';
+      });
+    }
+
+    function applyPartnerData(data, isNewPoint) {
+      var pName = data.name || 'Партнёр';
+      document.getElementById('partnerName').innerText = pName;
+      document.getElementById('partnerStatsTitle').innerText = '💕 Среднее настроение: ' + pName;
+      document.getElementById('partnerPercent').innerText = data.percent + '%';
+      document.getElementById('partnerEmoji').innerText = getMoodEmoji(data.percent);
+      document.getElementById('partnerNote').innerText = data.note ? '«' + data.note + '»' : 'Без заметки';
+      document.getElementById('partnerTime').innerText = data.time || '';
+      renderAvatar('partnerAvatarBox', data.avatar, '💖');
+
+      if (isNewPoint) {
+        partnerHistory.push({ val: Number(data.percent), ts: data.ts || Date.now() });
+        if (partnerHistory.length > 500) partnerHistory.shift();
+        saveHistoryData();
+        updateStatsUI();
+      }
+    }
+
+    function fetchPartnerUpdates() {
+      if (!currentRoom) return;
+      var url = getTopicUrl() + '/json?poll=1&since=12h';
+      fetch(url).then(function(res) {
+        return res.text();
+      }).then(function(text) {
+        var badge = document.getElementById('connStatus');
+        badge.innerText = '● Онлайн';
+        badge.style.color = '#00b894';
+
+        if (!text) return;
+        var lines = text.trim().split('\n');
+        var latestPartnerMsg = null;
+
+        for (var i = 0; i < lines.length; i++) {
+          try {
+            var wrapper = JSON.parse(lines[i]);
+            if (wrapper && wrapper.message) {
+              var payload = JSON.parse(wrapper.message);
+              if (payload && payload.role === partnerRole) {
+                latestPartnerMsg = payload;
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (latestPartnerMsg && latestPartnerMsg.ts !== lastPartnerTs) {
+          var isNew = lastPartnerTs !== 0;
+          lastPartnerTs = latestPartnerMsg.ts;
+          applyPartnerData(latestPartnerMsg, isNew);
+        }
+      }).catch(function() {
+        var badge = document.getElementById('connStatus');
+        badge.innerText = 'Проверка связи...';
+        badge.style.color = '#e17055';
+      });
+    }
+
+    function joinRoom() {
+      var errEl = document.getElementById('setupError');
+      errEl.innerText = '';
+
+      var room = document.getElementById('roomInput').value.trim().toLowerCase();
+      var name = document.getElementById('nameInput').value.trim() || 'Я';
+      myRole = document.getElementById('roleSelect').value;
+      partnerRole = myRole === 'user1' ? 'user2' : 'user1';
+
+      if (!room) {
+        errEl.innerText = 'Введите код комнаты (например, love2026)';
+        return;
+      }
+
+      currentRoom = room;
+      lastPartnerTs = 0;
+      document.getElementById('profileNameInput').value = name;
+      document.getElementById('myNameDisplay').innerText = name;
+      document.getElementById('roomBadge').innerText = 'Код: ' + currentRoom;
+
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('mainScreen').classList.remove('hidden');
+
+      loadSavedData();
+
+      var statusBadge = document.getElementById('connStatus');
+      statusBadge.innerText = 'Подключение...';
+      statusBadge.style.color = '#e17055';
+
+      sendMood(false);
+      fetchPartnerUpdates();
+
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(fetchPartnerUpdates, 2500);
+    }
+
+    function switchTab(tab) {
+      if (tab === 'pulse') {
+        document.getElementById('pulseTab').classList.remove('hidden');
+        document.getElementById('profileTab').classList.add('hidden');
+        document.getElementById('tabPulseBtn').classList.add('active');
+        document.getElementById('tabProfileBtn').classList.remove('active');
+      } else {
+        document.getElementById('profileTab').classList.remove('hidden');
+        document.getElementById('pulseTab').classList.add('hidden');
+        document.getElementById('tabProfileBtn').classList.add('active');
+        document.getElementById('tabPulseBtn').classList.remove('active');
+        updateStatsUI();
+      }
+    }
+
+    function saveProfile() {
+      var newName = document.getElementById('profileNameInput').value.trim() || 'Я';
+      document.getElementById('myNameDisplay').innerText = newName;
+      sendMood(false);
+      var msg = document.getElementById('profileSavedMsg');
+      msg.innerText = 'Профиль сохранён ✓';
+      setTimeout(function() { msg.innerText = ''; }, 2000);
+    }
+
+    function leaveRoom() {
+      if (pollTimer) clearInterval(pollTimer);
+      currentRoom = '';
+      document.getElementById('mainScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
